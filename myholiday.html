@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="20대 후반 남성의 알차고 트렌디한 여름 휴일 루틴">
+    <meta name="author" content="루틴 마스터">
+    <title>나의 휴일 일과</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #edf2f7;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #1a202c;
+            margin: 0 0 10px 0;
+        }
+
+        header p {
+            color: #718096;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        .routine-section {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .routine-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .routine-section h2 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #edf2f7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .morning h2 { color: #3182ce; border-bottom-color: #bee3f8; }
+        .afternoon h2 { color: #dd6b20; border-bottom-color: #feebc8; }
+        .evening h2 { color: #805ad5; border-bottom-color: #e9d8fd; }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .task-item:hover {
+            background: #f7fafc;
+        }
+
+        .task-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .time-tag {
+            font-weight: bold;
+            font-size: 1rem;
+            color: #4a5568;
+            background: #edf2f7;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-right: 15px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .task-desc {
+            font-size: 1.05rem;
+            color: #2d3748;
+        }
+
+        mark {
+            background: #f6ad55;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #edf2f7;
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>⚡ 나의 휴일 루틴 일과</h1>
+            <p>WORK HARD, PLAY HARDER. 20대 후반의 갓생 여름 휴일 루틴</p>
+        </header>
+
+        <main class="timeline-grid">
+            
+            <section class="routine-section morning">
+                <h2>🏃‍♂️ 아침 루틴 | 오하운 & 자기관리</h2>
+                
+                <div class="task-item">
+                    <span class="time-tag">07:30</span>
+                    <span class="task-desc">☀️ 기상 후 가벼운 스트레칭 및 수분 섭취</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">08:00</span>
+                    <span class="task-desc">👟 <b>공원 아침 러닝 (5km)</b>으로 상쾌하게 세포 깨우기</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">09:30</span>
+                    <span class="task-desc">🚿 시원한 샤워 후 영양 가득한 <mark>단백질 식단</mark> 챙겨 먹기</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">11:00</span>
+                    <span class="task-desc">🥤 <b>시원한 콜라 한 잔</b> 마시며 해외 축구 및 야구 등 <b>스포츠 뉴스 정독</b></span>
+                </div>
+            </section>
+
+            <section class="routine-section afternoon">
+                <h2>👔 오후 루틴 | 취미 생활 & 약속 준비</h2>
+                
+                <div class="task-item">
+                    <span class="time-tag">13:00</span>
+                    <span class="task-desc">🎮 컴퓨터 <b>게임</b> 한 판 즐기고 최애 채널 <b>유튜브 시청</b>하며 휴식</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">15:30</span>
+                    <span class="task-desc">🛍️ 트렌디한 반팔티와 반바지 등 <mark>여름맞이 쇼핑</mark> 즐기기</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">17:00</span>
+                    <span class="task-desc">🚿 가볍게 세안 후 시원하고 깔끔한 옷으로 외출 준비 완료!</span>
+                </div>
+            </section>
+
+            <section class="routine-section evening">
+                <h2>🍻 저녁과 밤 | 핫플 투어 & 친구들과의 술자리</h2>
+                
+                <div class="task-item">
+                    <span class="time-tag">18:30</span>
+                    <span class="task-desc">🥩 <b>평화광장 맛집</b>에서 친구들과 만나 헤비한 저녁 (삼겹살에 소주)</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">21:00</span>
+                    <span class="task-desc">🍺 분위기 좋은 이자카야 또는 하이볼 바(Bar)에서 본격적인 토크 타임</span>
+                </div>
+                <div class="task-item">
+                    <span class="time-tag">24:00</span>
+                    <span class="task-desc">🚕 안전하게 귀가 후 상쾌환 먹고 깊은 숙면 준비 😴</span>
+                </div>
+            </section>
+            
+        </main>
+
+        <footer>
+            <p>📅 휴일 버전 작성일: 2026년 7월 | &copy; Routine Master. All rights reserved.</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

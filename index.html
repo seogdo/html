@@ -1,1 +1,729 @@
-<readme class="md"></readme>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="문성도의 개인 포털 허브 메인 페이지">
+    <meta name="author" content="문성도">
+    <title>나의 개인 포털 메인</title>
+    <style>
+        :root {
+            --bg-color: #0b111e;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --point-blue: #38bdf8;
+            --point-purple: #818cf8;
+            --nav-bg: rgba(15, 23, 42, 0.95);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --shadow-color: rgba(0, 0, 0, 0.4);
+            --select-bg: #0f172a;
+        }
+
+        :root.light-mode {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #475569;
+            --point-blue: #0284c7;
+            --point-purple: #4f46e5;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --shadow-color: rgba(0, 0, 0, 0.06);
+            --select-bg: #f1f5f9;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 60px;
+            font-family: 'Pretendard', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+            box-sizing: border-box;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        nav h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--point-blue);
+        }
+
+        nav .menu-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-left: auto;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 16px;
+        }
+
+        nav ul li a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #ffffff;
+            background-color: var(--point-blue);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+        }
+
+        .theme-toggle-btn {
+            background-color: var(--point-blue);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e1b4b, #311042);
+            padding: 50px 30px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            margin-bottom: 40px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin: 0 0 15px 0;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.6);
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .news-main-title {
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .portfolio-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 24px;
+            margin: 10px 0 45px 0;
+            align-items: start; 
+        }
+
+        .hub-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            overflow: hidden;
+            margin: 0;
+            opacity: 0; 
+            
+            max-height: 255px; 
+            
+            transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+            
+            animation: cardSlideUp 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        .hub-card:hover, .hub-card:active {
+            max-height: 700px; 
+            transform: translateY(-8px) scale(1.06);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6); 
+            border-color: var(--point-blue); 
+            z-index: 10;
+        }
+
+        .hub-card img {
+            width: 100%;
+            height: 120px; 
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hub-card h4 {
+            color: var(--text-main);
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis; 
+            transition: color 0.2s ease;
+        }
+
+        .hub-card:hover h4, .hub-card:active h4 {
+            white-space: normal !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            color: var(--point-blue);
+        }
+
+        .hub-card p {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            line-height: 1.6;
+            margin: 0;
+            
+            display: -webkit-box;
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hub-card:hover p, .hub-card:active p {
+            display: block !important; 
+            overflow: visible !important;
+            height: auto !important;             
+            max-height: none !important;         
+            -webkit-line-clamp: unset !important; 
+            color: var(--text-main); 
+        }
+
+        .hub-card:nth-child(1) { animation-delay: 0.05s; }
+        .hub-card:nth-child(2) { animation-delay: 0.10s; }
+        .hub-card:nth-child(3) { animation-delay: 0.15s; }
+        .hub-card:nth-child(4) { animation-delay: 0.20s; }
+        .hub-card:nth-child(5) { animation-delay: 0.25s; }
+        .hub-card:nth-child(6) { animation-delay: 0.30s; }
+
+        .hub-card img {
+            width: 100%;
+            height: 120px; 
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hub-card h4 {
+            color: var(--text-main);
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            white-space: nowrap; 
+            overflow: hidden;
+            text-overflow: ellipsis; 
+        }
+
+        .hub-card p {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin: 0;
+            
+            display: -webkit-box;
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.3s ease;
+        }
+
+        .hub-card:hover p, .hub-card:active p {
+            display: block;
+            overflow: visible;
+            -webkit-line-clamp: unset;
+            color: var(--text-main);
+        }
+
+        .hub-card:nth-child(1) { animation-delay: 0.05s; }
+        .hub-card:nth-child(2) { animation-delay: 0.10s; }
+        .hub-card:nth-child(3) { animation-delay: 0.15s; }
+        .hub-card:nth-child(4) { animation-delay: 0.20s; }
+        .hub-card:nth-child(5) { animation-delay: 0.25s; }
+        .hub-card:nth-child(6) { animation-delay: 0.30s; }
+
+        .hub-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hub-card h4 {
+            color: var(--text-main);
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hub-card p {
+            color: var(--text-sub);
+            font-size: 0.88rem;
+            line-height: 1.5;
+            margin: 0;
+            
+            display: -webkit-box;
+            -webkit-line-clamp: 2; 
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.3s ease;
+        }
+
+        .hub-card:hover p, .hub-card:active p {
+            display: block;
+            overflow: visible;
+            -webkit-line-clamp: unset;
+            color: var(--text-main);
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        main {
+            flex: 2;
+        }
+
+        aside {
+            flex: 1;
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            border-left: 4px solid var(--point-blue);
+            padding-left: 12px;
+            margin: 0;
+        }
+
+        section {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        section h3 {
+            color: var(--point-blue);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        article h4 {
+            color: var(--text-main);
+            font-size: 1.1rem;
+            margin: 0 0 10px 0;
+        }
+
+        article p {
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        time {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .todo-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+
+        .todo-item-row:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--select-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .weather-widget {
+            background: linear-gradient(135deg, #151f32, #0f172a);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 10px 25px var(--shadow-color);
+            animation: cardSlideUp 0.5s ease-in-out forwards;
+        }
+
+        .weather-widget-title {
+            margin: 0 0 15px 0;
+            font-size: 1.05rem;
+            color: var(--point-blue);
+            font-weight: bold;
+        }
+
+        .weather-grid-box {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .weather-item {
+            display: flex;
+            align-items: center;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 12px 16px;
+            border-left: 4px solid #4f46e5;
+        }
+
+        .temp-item { border-left-color: #f43f5e; }
+        .humidity-item { border-left-color: #3b82f6; }
+
+        .weather-item .icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .info-text .label {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        .info-text .value {
+            font-size: 1.2rem;
+            color: #f8fafc;
+            font-weight: bold;
+        }
+
+        .game-area {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        @keyframes cardSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .portfolio-gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hub-card {
+                max-height: 270px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            .portfolio-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hub-card {
+                max-height: none;
+                opacity: 1;
+            }
+            .hub-card p {
+                display: block;
+                overflow: visible;
+                -webkit-line-clamp: unset;
+            }
+            nav ul {
+                display: none;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hub-card, header, h1, p, .weather-widget {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h3>🌌 문성도 포털 허브</h3>
+        <div class="menu-container">
+            <ul>
+                <li><a href="myintro.html">소개</a></li>
+                <li><a href="myholiday.html">휴일 계획</a></li>
+                <li><a href="myTrip.html">여행 앨범</a></li>
+                <li><a href="membership.html">👤 회원가입</a></li>
+            </ul>
+            <button class="theme-toggle-btn" id="mode-toggle-btn" onclick="toggleThemeMode()">☀️ 라이트모드</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <header>
+            <h1 style="animation: cardSlideUp 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; opacity: 0;">문성도의 유니버스 🚀</h1>
+            <p style="animation: cardSlideUp 0.7s cubic-bezier(0.25, 0.8, 0.25, 1) forwards; animation-delay: 0.2s; opacity: 0;">저의 프로필, 학습 내용, 여행 기록을 모아둔 Hub 페이지입니다.</p>
+        </header>
+
+        <div class="news-main-title">
+            <h2>📌 오늘의 주요 소식<span id="news-title-date" style="color: var(--point-blue); font-size: 1.3rem;"></span></h2>
+        </div>
+
+        <div class="portfolio-gallery-grid">
+            
+            <figure class="hub-card" id="card-biz">
+                <img src="media/경제.jpg" alt="경제 뉴스 썸네일">
+                <figcaption>
+                    <h4>📈 경제 | 뉴스 로딩 중...</h4>
+                    <p>실시간 경제 속보를 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+            
+            <figure class="hub-card" id="card-soc">
+                <img src="media/사회.jpg" alt="사회 뉴스 썸네일">
+                <figcaption>
+                    <h4>👥 사회 | 뉴스 로딩 중...</h4>
+                    <p>실시간 사회 속보를 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+            
+            <figure class="hub-card" id="card-pol">
+                <img src="media/정치.jpg" alt="정치 뉴스 썸네일">
+                <figcaption>
+                    <h4>⚖️ 정치 | 뉴스 로딩 중...</h4>
+                    <p>실시간 정치 속보를 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="hub-card" id="card-cul">
+                <img src="media/문화.jpg" alt="생활 문화 뉴스 썸네일">
+                <figcaption>
+                    <h4>🎭 생활/문화 | 뉴스 로딩 중...</h4>
+                    <p>실시간 생활 및 문화 소식을 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="hub-card" id="card-tech">
+                <img src="media/과학.jpg" alt="IT 과학 뉴스 썸네일">
+                <figcaption>
+                    <h4>⚡ IT/과학 | 뉴스 로딩 중...</h4>
+                    <p>실시간 과학 및 기술 속보를 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="hub-card" id="card-spo">
+                <img src="media/스포츠.jpg" alt="스포츠 뉴스 썸네일">
+                <figcaption>
+                    <h4>⚽ 스포츠 | 뉴스 로딩 중...</h4>
+                    <p>실시간 국내외 스포츠 최신 소식을 받아오는 중입니다.</p>
+                </figcaption>
+            </figure>
+            
+        </div>
+        <div class="content-wrapper">
+            
+            <main>
+                <section id="todo-widget" style="margin-bottom: 30px;">
+                    <h3>📝 나의 루틴 관리</h3>
+                    
+                    <div id="quote-area" style="font-style: italic; color: var(--text-sub); margin-bottom: 18px; font-size: 0.95rem; min-height: 20px;">
+                        오늘의 한마디 수신 중... 💬
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-bottom: 18px;">
+                        <input type="text" id="todo-input" placeholder="새로운 휴일 루틴이나 공부 계획을 입력하세요..." 
+                               style="flex: 1; padding: 14px; background-color: var(--select-bg); color: var(--text-main); border: 1px solid var(--border-color); border-radius: 8px; font-size: 0.95rem; transition: background-color 0.3s, color 0.3s;">
+                        <button id="todo-add-btn" class="btn-submit" style="width: auto; padding: 0 24px; margin: 0;">추가</button>
+                    </div>
+
+                    <div id="todo-filters-container" style="display: flex; gap: 10px; margin-bottom: 18px; font-size: 0.85rem;">
+                        <button data-filter="all" style="background: var(--point-blue); color: white; border: none; padding: 5px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: background-color 0.2s;">전체</button>
+                        <button data-filter="active" style="background: #334155; color: var(--text-sub); border: none; padding: 5px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: background-color 0.2s;">진행 중</button>
+                        <button data-filter="completed" style="background: #334155; color: var(--text-sub); border: none; padding: 5px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; transition: background-color 0.2s;">완료</button>
+                    </div>
+
+                    <ul id="todo-list" style="list-style: none; padding: 0; margin: 0 0 15px 0;"></ul>
+
+                    <div id="todo-summary-text" style="font-size: 0.9rem; color: var(--text-sub); border-top: 1px dashed var(--border-color); padding-top: 12px; margin-top: 5px;">
+                        📊 루틴 요약: 계산 중...
+                    </div>
+                </section>
+
+                <section style="margin-bottom: 0;">
+                    <h3>최근 공지 및 업데이트</h3>
+                    <article>
+                        <h4>[업데이트] 여행 앨범에 동영상 추가 완료!</h4>
+                        <p>세부에서의 브이로그 영상을 추가했습니다. 이제 소리와 영상으로 여행을 추억할 수 있습니다.</p>
+                        <p>작성일: <time datetime="2026-07-17">2026년 7월 17일</time></p>
+                    </article>
+                </section>
+            </main>
+
+            <aside>
+                <h3 style="color: var(--text-main); border-left: 4px solid var(--point-purple); padding-left: 12px; margin-top: 0; margin-bottom: 20px; font-size: 1.3rem;">🌤️ 실시간 정보</h3>
+                <p style="color: var(--text-sub); font-size: 0.95rem; margin-bottom: 20px;">
+                    현재 위치: <strong>광주광역시 광산구 📍</strong>
+                </p>
+                
+                <div style="margin-bottom: 25px;">
+                    <h4 style="font-size: 1rem; color: var(--point-blue); margin-top: 0; margin-bottom: 12px;">🌤️ 실시간 세계 날씨</h4>
+                    <select id="city-select">
+                        <option value="none">도시를 선택하세요</option>
+                        <option value="37.56,126.97">대한민국 서울 🇰🇷</option>
+                        <option value="35.67,139.65">일본 도쿄 🇵🇭</option>
+                        <option value="48.85,2.35">프랑스 파리 🇫🇷</option>
+                    </select>
+                    <div id="weather-box">
+                        <p style="margin:0;">도시를 선택하면 좌표가 표시됩니다.</p>
+                    </div>
+                </div>
+                
+                <div class="game-area">
+                    <h4 style="font-size: 1rem; color: var(--point-blue); margin-top: 0; margin-bottom: 5px;">🎮 자바스크립트 천국</h4>
+                    <button class="btn-submit" onclick="startGame()">업다운 게임 🚀</button>
+                    <button class="btn-submit" onclick="checkGrade()">성적 계산기 📊</button>
+                    <button class="btn-submit" onclick="showMyBag()">내 가방 보기 🎒</button>
+                </div>
+            </aside>
+            
+        </div>
+
+        <hr>
+
+        <footer>
+            <p>이메일 문의: <a href="mailto:tjdehmoon810@gmail.com">tjdehmoon810@gmail.com</a> | 추천 학습 사이트: <a href="https://w3schools.com" target="_blank">W3Schools</a></p>
+            <p><small>&copy; 2026 tjdeh 포트폴리오. 모든 태그는 웹 표준 시맨틱 태그로 구성되었습니다.</small></p>
+        </footer>
+        
+    </div>
+
+    <script>
+        function toggleThemeMode() {
+            const rootElement = document.documentElement;
+            const toggleButton = document.getElementById('mode-toggle-btn');
+            
+            if (rootElement.classList.contains('light-mode')) {
+                rootElement.classList.remove('light-mode');
+                toggleButton.textContent = "☀️ 라이트모드";
+            } else {
+                rootElement.classList.add('light-mode');
+                toggleButton.textContent = "🌙 다크모드";
+            }
+        }
+    </script>
+
+    <script src="script/upDown.js"></script>
+    <script src="script/grade.js"></script>
+    <script src="script/bag.js"></script>  
+    <script type="module" src="script/realtimeInfo.js"></script>    
+    <script type="module" src="script/app.js"></script> 
+    <script type="module" src="script/newsApp.js"></script> 
+</body>
+</html>

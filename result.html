@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가입 결과 확인</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 50px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .result-container {
+            width: 600px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+            width: 30%;
+            color: #555;
+        }
+        td {
+            color: #333;
+        }
+        .btn-back {
+            display: block;
+            width: 100px;
+            margin: 20px auto 0 auto;
+            padding: 10px;
+            text-align: center;
+            background-color: #028a4e;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .btn-back:hover {
+            background-color: #016338;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="result-container">
+        <h2>🎉 가입 신청 정보 확인</h2>
+        <p style="text-align: center; color: #666; font-size: 14px;">제출하신 회원가입 데이터입니다.</p>
+        <hr>
+
+        <table>
+            <tr>
+                <th>아이디</th>
+                <td id="res-userid">-</td>
+            </tr>
+            <tr>
+                <th>비밀번호</th>
+                <td id="res-userpw">-</td>
+            </tr>
+            <tr>
+                <th>이메일 주소</th>
+                <td id="res-email">-</td>
+            </tr>
+            <tr>
+                <th>이름</th>
+                <td id="res-username">-</td>
+            </tr>
+            <tr>
+                <th>생년월일</th>
+                <td id="res-userBirth">-</td>
+            </tr>
+            <tr>
+                <th>성별</th>
+                <td id="res-gender">-</td>
+            </tr>
+            <tr>
+                <th>전화번호</th>
+                <td id="res-userph">-</td>
+            </tr>
+            <tr>
+                <th>관심 분야 (복수값)</th>
+                <td id="res-interest">-</td>
+            </tr>
+            <tr>
+                <th>거주 지역</th>
+                <td id="res-userRegion">-</td>
+            </tr>
+        </table>
+
+        <a href="membership.html" class="btn-back">돌아가기</a>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+
+        const dict = {
+            'male': '남성', 'female': '여성', 'none': '선택안함',
+            'frontend': '웹 프론트엔드 (Vue.js/HTML)',
+            'uiux': 'UI/UX 디자인 표준',
+            'backend': '백엔드 & 데이터베이스',
+            'devops': '클라우드 & 인프라',
+            'seoul': '서울특별시', 'busan': '부산광역시', 'daegu': '대구광역시',
+            'incheon': '인천광역시', 'gwangju': '광주광역시', 'daejeon': '대전광역시',
+            'ulsan': '울산광역시', 'sejong': '세종특별자치시', 'gyeonggi': '경기도',
+            'gangwon': '강원특별자치도', 'chungbuk': '충청북도', 'chungnam': '충청남도',
+            'jeonnam_gwangju': '전남광주통합특별시', 'jeonbuk': '전북특별자치도',
+            'gyeongbuk': '경상북도', 'gyeongnam': '경상남도', 'jeju': '제주특별자치도'
+        };
+
+        document.getElementById('res-userid').innerText = urlParams.get('userid') || '미입력';
+        document.getElementById('res-userpw').innerText = urlParams.get('userpw') || '미입력';
+        
+        const emailId = urlParams.get('userEmail') || '';
+        let emailDomain = urlParams.get('emailDomain') || '';
+
+        if (emailDomain === 'direct') {
+            emailDomain = urlParams.get('directEmail') || '';
+        }
+        
+        document.getElementById('res-email').innerText = (emailId && emailDomain) ? `${emailId}@${emailDomain}` : '미입력';
+        
+        document.getElementById('res-username').innerText = urlParams.get('username') || '미입력';
+        document.getElementById('res-userBirth').innerText = urlParams.get('userBirth') || '미입력';
+        
+        const genderVal = urlParams.get('gender');
+        document.getElementById('res-gender').innerText = dict[genderVal] || genderVal || '미입력';
+        
+        document.getElementById('res-userph').innerText = urlParams.get('userph') || '미입력';
+
+        const interests = urlParams.getAll('interest'); 
+        if (interests.length > 0) {
+            const korInterests = interests.map(item => dict[item] || item);
+            document.getElementById('res-interest').innerText = korInterests.join(', ');
+        } else {
+            document.getElementById('res-interest').innerText = '선택 없음';
+        }
+
+        const regionVal = urlParams.get('userRegion');
+        document.getElementById('res-userRegion').innerText = dict[regionVal] || regionVal || '미선택';
+    </script>
+</body>
+</html>

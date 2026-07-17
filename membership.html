@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입</title>
+    <style>
+        header{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            z-index: 9999;
+
+            background-color: #ffffff;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+        header h2{
+            margin: 0;
+            font-size: 22px;
+            color: #333333;
+        }
+        input[type="text"]:focus, input[type="password"]:focus, input[type="tel"]:focus, select:focus, textarea:focus {
+            border: 2px solid #028a4e;
+            outline: none; /* 브라우저 기본 검은색 테두리 제거 */
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            padding-top: 110px;
+            background-color: #f9f9f9;
+        }
+        .info{
+            width: 600px;
+            margin: 0 auto 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .btn-submit{
+            padding: 10px 20px;
+            background-color: #028a4e;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s ease; 
+        }
+        .btn-submit:hover{
+            background-color: #016338;
+        }
+        .btn-reset{
+            padding: 10px 20px;
+            background-color: #777777;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-left: 10px;
+            transition: background-color 0.2s ease;
+        }
+        .btn-reset:hover{
+            background-color: #555555;
+        }
+        #directEmail {
+            display: none;
+            width: 120px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>👤 회원가입</h2>
+    </header>
+
+    <div class="info">
+        <p style="font-size: 14px; color: #666; text-align: center; margin-top: 0;">회원가입을 환영합니다.</p>
+        <hr>
+        <form action="result.html" method="get">
+            <fieldset>
+                <legend>계정정보</legend>
+                <p>
+                    <label for="userid">아이디:</label>
+                    <input type="text" id="userid" name="userid" pattern="[A-Za-z0-9]{4,12}" minlength="4" maxlength="12" required placeholder="4~12자 영문/숫자">
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="userpw">비밀번호:</label>
+                    <input type="password" id="userpw" name="userpw" minlength="8" required placeholder="8자 이상 입력">
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="userEmail">이메일</label>
+                    <input type="text" id="userEmail" name="userEmail" placeholder="example" required>
+                    @
+                    <select id="emailDomain" name="emailDomain" required>
+                        <option value="" disabled selected>-- 선택해주세요 --</option>
+                        <option value="direct">직접 입력</option>
+                        <option value="naver.com">naver.com</option>
+                        <option value="gmail.com">gmail.com</option>
+                        <option value="daum.net">daum.net</option>
+                    </select>
+                    <input type="text" id="directEmail" name="directEmail" placeholder="도메인 입력">
+
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="termsContent">[필수] 이용약관</label><br>
+                    <textarea id="termsContent" rows="6" cols="60" readonly>제 1조 (목적)
+본 약관은 SKALA 웹사이트가 제공하는 서비스 이용 조건 및 절차에 관한 사항을 규정함을 목적으로 합니다.
+
+제 2조 (회원가입)
+1. 회원은 본 약관에 동의한 후 가입을 신정합니다.
+2. 타인의 명의를 도용하여 가입한 경우 법적 처벌을 받을 수 있습니다.</textarea>
+                </p>
+                <p>
+                    <label>
+                        <input type="checkbox" name="agreeTerms" value="Y" required>
+                        [필수] 이용약관에 동의합니다.
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        <input type="checkbox" name="agreePrivacy" value="Y" required>
+                        [필수] 개인정보 수집 및 이용에 동의합니다.
+                    </label>
+                </p>
+                <p>
+                    <label>
+                        <input type="checkbox" name="agreeMarketing" value="Y">
+                        [선택] 마케팅 정보 수신에 동의합니다.
+                    </label>
+                </p>                
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend>개인 프로필 정보</legend>
+                <p>
+                    <label for="username">이름:</label>
+                    <input type="text" id="username" name="username" required placeholder="홍길동">
+                    <small>(필수)</small>
+                </p>
+                <p>
+                    <label for="userBirth">생년월일:</label>
+                    <input type="date" id="userBirth" name="userBirth">
+                </p>
+                <p>
+                    성별:
+                    <label><input type="radio" name="gender" value="male" checked> 남성 </label>
+                    <label><input type="radio" name="gender" value="female"> 여성 </label>
+                    <label><input type="radio" name="gender" value="none"> 선택안함 </label>
+                </p>
+                <p>
+                    <label for="userph">전화번호:</label>
+                    <input type="tel" id="userph" name="userph" pattern="010-\d{3,4}-\d{4}" placeholder="010-0000-0000">
+                </p>
+                <p>
+                    관심 분야 (중복 선택 가능):<br>
+                    <label><input type="checkbox" name="interest" value="frontend"> 웹 프론트엔드 (Vue.js/HTML)</label><br>
+                    <label><input type="checkbox" name="interest" value="uiux"> UI/UX 디자인 표준</label><br>
+                    <label><input type="checkbox" name="interest" value="backend"> 백엔드 & 데이터베이스</label><br>
+                    <label><input type="checkbox" name="interest" value="devops"> 클라우드 & 인프라</label>
+                </p>
+                <p>
+                    <label for="userRegion">거주 지역:</label>
+                    <select id="userRegion" name="userRegion">
+                        <option value="" disabled selected>-- 선택해 주세요 --</option>
+                        <option value="seoul">서울특별시</option>
+                        <option value="busan">부산광역시</option>
+                        <option value="daegu">대구광역시</option>
+                        <option value="incheon">인천광역시</option>
+                        <option value="gwangju">광주광역시</option>
+                        <option value="daejeon">대전광역시</option>
+                        <option value="ulsan">울산광역시</option>
+                        <option value="sejong">세종특별자치시</option>
+                        <option value="gyeonggi">경기도</option>
+                        <option value="gangwon">강원특별자치도</option>
+                        <option value="chungbuk">충청북도</option>
+                        <option value="chungnam">충청남도</option>
+                        <option value="jeonnam_gwangju">전남광주통합특별시</option>
+                        <option value="jeonbuk">전북특별자치도</option>
+                        <option value="gyeongbuk">경상북도</option>
+                        <option value="gyeongnam">경상남도</option>
+                        <option value="jeju">제주특별자치도</option>
+                    </select>
+                </p>
+            </fieldset>
+            <br>
+            <div style="text-align: center;">                
+                <input type="submit" class="btn-submit" value="동의하고 회원가입">
+                <input type="reset" class="btn-reset" value="다시 작성">
+            </div>
+        </form>
+    </div>
+    <script>
+        const domainSelect = document.getElementById('emailDomain');
+        const directInput = document.getElementById('directEmail');
+
+        domainSelect.addEventListener('change', function() {
+            if (domainSelect.value === 'direct') {
+                directInput.style.display = 'inline-block';
+                directInput.required = true;
+                directInput.focus();
+            } else{
+                directInput.style.display = 'none';
+                directInput.required = false;
+                directInput.value = '';
+            }
+        });
+
+        document.querySelector('form').addEventListener('reset', function() {
+            directInput.style.display = 'none';
+            directInput.required = false;
+        });
+    </script>
+</body>
+</html>

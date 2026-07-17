@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="나의 아름다운 국내외 여행 추억을 담은 앨범 페이지입니다.">
+    <meta name="author" content="여행자">
+    <title>나의 여행 앨범</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding-top: 50px;
+            font-family: sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #2c3e50;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #1abc9c;
+        }
+
+        header {
+            position: relative;
+            height: 350px;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('media/배경.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        header .header-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .trip-grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin: 20px 0;
+        }
+
+        .trip-card {
+            margin: 0;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            text-align: center;
+            background: #fff;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .trip-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .trip-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .trip-card.bottom-row img {
+            height: 300px;
+        }
+
+        .trip-card figcaption {
+            font-weight: bold;
+            font-size: 15px;
+            color: #333;
+            margin-top: 8px;
+        }
+
+        .food-main-row {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        .food-left-box, .vlog-right-box {
+            flex: 1;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-sizing: border-box;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .food-card {
+            margin: 0;
+            padding: 8px;
+            border: 1px solid #f0f0f0;
+            border-radius: 6px;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .food-card figcaption {
+            font-weight: bold;
+            font-size: 13px;
+            color: #555;
+            margin-top: 6px;
+        }
+
+        .vlog-right-box video {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .food-bottom-aside {
+            background-color: #e8f8f5;
+            border-left: 5px solid #1abc9c;
+            padding: 20px;
+            border-radius: 4px;
+            margin-top: 30px; 
+        }
+
+        .food-bottom-aside h3 {
+            margin-top: 0;
+            color: #16a085;
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background-color: #2c3e50;
+            color: #fff;
+        }
+
+        .top-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #1abc9c;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .top-link:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="#home">홈</a></li>
+            <li><a href="#gallery">명소 사진첩</a></li>
+            <li><a href="#food">먹거리 & 브이로그</a></li>
+        </ul>
+    </nav>
+
+    <main id="home">
+        
+        <header>
+            <div class="header-content">
+                <h1>🌍 나의 여행 앨범 🎵</h1>
+                <audio controls>
+                    <source src="media/music.mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        </header>
+        
+        <div class="container">
+            
+            <section id="gallery">
+                <h2>📸 명소 갤러리</h2> 
+                
+                <div class="trip-grid-container">
+                    <figure class="trip-card">
+                        <img src="media/청두.jpg" alt="청두 황룡구채 계곡 풍경">
+                        <figcaption>청두 황룡구채 (2026년)</figcaption>
+                    </figure>
+
+                    <figure class="trip-card">
+                        <img src="media/충칭.jpg" alt="충칭 홍야동 화려한 야경">
+                        <figcaption>충칭 홍야동 (2026년)</figcaption>
+                    </figure>
+
+                    <figure class="trip-card bottom-row">
+                        <img src="media/제주도.jpg" alt="제주도 한라산 백록담 전경">
+                        <figcaption>제주도 백록담 (2026년)</figcaption>
+                    </figure>
+
+                    <figure class="trip-card bottom-row">
+                        <img src="media/세부.jpg" alt="필리핀 세부 에메랄드빛 바다">
+                        <figcaption>필리핀 세부 (2026년)</figcaption>
+                    </figure>
+                </div>
+            </section>
+            
+            <section id="food">
+                <h2>🍕 먹거리 & 여행 추억</h2>
+                
+                <div class="food-main-row">
+                    
+                    <article class="food-left-box">
+                        <h3>🍲 현지에서 맛본 최고의 음식</h3>
+                        <p>잊지 못할 강렬한 인상을 남겼던 로컬 푸드입니다.</p>
+                        
+                        <div class="food-grid">
+                            <figure class="food-card">
+                                <img src="media/야장.jpg" alt="청두 야장음식">
+                                <figcaption>청두 야장음식</figcaption>
+                            </figure>
+                            <figure class="food-card">
+                                <img src="media/북경오리.jpg" alt="충칭 북경오리">
+                                <figcaption>충칭 북경오리</figcaption>
+                            </figure>
+                            <figure class="food-card">
+                                <img src="media/말고기.jpg" alt="제주 말고기">
+                                <figcaption>제주 말고기</figcaption>
+                            </figure>
+                            <figure class="food-card trip-card"> 
+                                <img src="media/크랩.jpg" alt="세부 크랩">
+                                <figcaption>세부 크랩</figcaption>
+                            </figure>
+                        </div>
+                    </article>
+
+                    <article class="vlog-right-box">
+                        <h3>📹 나의 여행 브이로그</h3>
+                        <p>로컬 푸드 탐방과 신나는 액티비티 영상입니다.</p>
+                        <video controls poster="media/옥택연.jpg">
+                            <source src="media/video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                        <br><br><strong>세부 신나는 음악 ✈️</strong>
+                    </article>
+                    
+                </div>
+
+                <aside class="food-bottom-aside">
+                    <h3>💡 여행 꿀팁</h3>
+                    <p id="random-tip">로딩 중...</p>
+                </aside>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <a href="#home" class="top-link">↑ 맨 위로</a>
+        <p>&copy; 2026 나의 여행 앨범.</p>
+    </footer>
+
+<script>
+        const travelTips = [
+            "세부와 청두를 여행할 때는 현지 데이터 로밍보다 이심(eSIM)을 미리 준비해 가는 것이 훨씬 경제적이고 편리합니다!",
+            "중국(청두, 충칭)을 여행할 때는 현금이나 카드보다 알리페이(Alipay) 또는 위챗페이 앱을 미리 설치하고 카드를 연동해 가야 결제가 편합니다.",
+            "동남아나 중국의 골목 맛집들은 여전히 현금만 받는 경우가 많으니, 소량의 현지 화폐를 환전해 가는 것을 적극 추천합니다!",
+            "제주도 한라산 백록담 코스는 탐방예약이 필수입니다! 한라산 탐방 예약 시스템 홈페이지에서 미리 예약 후 방문하세요.",
+            "해외 여행 시 여권 사본과 여권 사진 2매를 스마트폰에 저장해 두거나 가방에 따로 보관하면 여권 분실 시 아주 유용합니다.",
+            "동남아 여행 시에는 배탈(물갈이)을 예방하기 위해 식당에서 제공하는 일반 물 대신 반드시 편의점에서 생수를 사서 드세요!"
+        ];
+
+        const randomIndex = Math.floor(Math.random() * travelTips.length);
+        
+        document.getElementById("random-tip").textContent = travelTips[randomIndex];
+    </script>
+</body>
+</html>
